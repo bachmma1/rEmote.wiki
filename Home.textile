@@ -1,3 +1,4 @@
 Welcome to the rEmote wiki!
 
-[[Installation Guide]]
+[[Installation Guide]] - German
+[[Installation Guide]] - English
