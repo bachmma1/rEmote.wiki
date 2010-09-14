@@ -1,4 +1,3 @@
-
 # 1. rTorrent
 
 ## 1.1. Installation
@@ -158,3 +157,44 @@ und schon wird mit rtorrent der client geöffnet.
 
 detachen kann man mit der Tastenkombo
 **strg+a+d**
+
+# 2. Apache und PHP
+
+
+Wir holen uns zunächst wieder ein paar Pakete und installieren diese, benötigt wird
+*Apache 2
+*PHP 5
+*SCGI-Mod für Apache
+*xmlrpc-Modul für PHP
+```bash
+sudo apt-get install apache2 php5 libapache2-mod-php5 libapache2-mod-scgi , php5-xmlrpc
+```
+
+Dann noch den mod scgi für Apache konfigurieren:
+```bash
+sudo nano /etc/apache2/apache2.conf
+```
+
+Und fügen folgendes hinzu (zum Beispiel am Ende):
+```bash
+#own configuration
+SCGIMount /RPC2 127.0.0.1:5000
+```
+
+Wenn wir rTorrent und rEmote auf nur einem Server betreiben, wie es wohl die Meisten machen werden,
+ist es das Sinnvollste, wenn wir den Zugriff auf RPC2 auf unseren Server beschränken.
+Dazu können wir einfach folgende Zeilen an die Obige anhängen.
+
+```bash
+
+<Directory "/RPC2">
+	Order Deny,Allow 
+	Deny from all 
+	Allow from 127.0.0.1
+</Directory>
+```
+
+Jetzt starten wir den Apache2  bzw. starten ihn neu falls er bereits läuft:
+```bash
+sudo apache2ctl restart
+```
