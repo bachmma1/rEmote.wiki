@@ -236,3 +236,97 @@ jetzt beendet ihr MySQL
 ```mysql
 quit
 ```
+# 4. rEmote Installation
+
+## 4.1. Vorbereitung
+
+
+Im DocumentRoot des Apache (unter Debian üblicherweise /var/www) einfach das remote-tar mit "tar -xvf" entpacken.
+anschließend in den Ordner "remote" wechseln, die datei "example.config.php" in "config.php" umbenennen.
+```bash
+cd remote
+mv example.config.php config.php
+nano config.php
+```
+
+Hier nun die SQL-Einstellungen ausfüllen:
+```php
+$sql = array(
+	'type'		=> 'mysql',
+	'user'		=> 'remote',
+	'password'	=> 'remotepassword0815',
+	'host'		=> '127.0.0.1',
+	'database'	=> 'remoteDB'
+);
+```
+
+und den RPC-Pfad angeben
+```php
+$rpc_connect="http://localhost/RPC2";
+```
+
+um den Installationvorgang abzuschließen zu können müssen wir noch eine Datei mit dem Namen ".lock" erstellen und dieser Schreibrechte für den Webserver geben.
+```bash
+touch .lock
+chgrp www-data .lock
+chmod 660 .lock
+```
+** Die Gruppe www-data ist natürlich durch eine Gruppe zu ersetzen deren Mitglied der Webserver ist. Unter Debian/ubuntu funktioniert "www-data" **
+
+## 4.2. Installer
+
+
+Nun ruft ihr vom Webbrowser aus euren Server auf, mit dem Pfad /remote/install/
+
+Wenn alles glatt gelaufen ist, solltet ihr folgendes oder ähnliches Bild sehen.
+[[http://uppix.net/a/e/a/1b58bd775cb674848adb429b6884a.jpg]]
+Wählt die Sprache aus, die ihr nutzen wollt, und klick auf Speichern.
+
+
+
+Nach einem Klick auf "Fortfahren" seht ihr welche Erweiterungen benötigt werden.
+Neben jedem benötigten Modul sollte ein grünes "Licht" erscheinen.
+Ist ein benötigtes Licht rot. Müsst ihr die bestehende Erweiterung nachinstallieren.
+Unter Debian/Ubuntu heißen die Pakete üblicherweise "php5-ERWEITERUNGSNAME",
+wie z.B. "php5-xmlrpc".
+[[http://uppix.net/0/4/c/b975f19cf6b8218df89333176143e.jpg]]
+
+
+
+Nach einem Klick auf "Fortfahren" wird die Verbindung zu rtorrent überprüft. Hier seht ihr das erste mal, ob ihr einen Fehler in Schritt 1 gemacht habt.
+Wenn ihr folgenden Fehler seht:
+[[http://uppix.net/1/2/8/40316f99860d9f08c58c9b36eca7c.jpg]]
+Dann solltet ihr Sicherstellen dass der Zugriff auf den RPC-Pfad geschützt ist, wie z.B. in Punkt 2 beschrieben.
+Ist dies der Fall, könnt ihr einfach auf "Fortfahren" klicken. Ansonsten solltet ihr die Sicherung aus Punkt 2 nachholen, einen htaccess-Schutz erstellen oder zur Not den Beschreibungen unter der Fehlermeldung im Installer folgen.
+
+
+in den nächsten beiden Schritt werden die benötigten SQL-Tabellen und Einstellungen automatisch eingetragen.
+Sollten hierbei Schwierigkeiten auftreten, prüft bitte ob eure SQL-Zugangsdaten korrekt in die config.php eingetragen wurden.
+In MySQL könnt ihr zudem noch testen ob euer User die Datenbank aufrufen kann:
+```bash
+mysql -u remote -p remoteDB
+```
+Anschließend das Passwort eingeben und schauen ob man sich mit diesen Zugangsdaten zur Datenbank verbinden kann.
+
+wenn wir das geschafft haben, kommen wir auch schon dazu den ersten User zu erstellen.
+[[http://uppix.net/f/3/2/2796a6119c21a2a50b44485f1e4aa.jpg]]
+Einzufüllen sind hier Benutzername und Passwort, sowie das Verzeichniss, in dem der User rechte hat. Der erste User ist automatisch Administrator und kann Andere User erstellen.
+Zu beachten ist hierbei, dass ein Administrator, Nutzern auch nur Rechte auf Verzeichnisse geben kann, in denen er selbst rechte hat.
+Möchte man also eine Ordnerstruktur wie "/daten/downloads/user1", "/daten/downloads/user2", "/daten/downloads/user3", etc... so macht es sinn, dem ersten User das Verzeichnis "/daten/downloads/" zu geben, damit er anschließend Problemfrei weitere nutzer anlegen kann.
+
+Anschließend können wir die von rEmote benötigten Pfade kontrollieren und Editieren. Im Standard sollte alles so funktionieren.
+[[http://uppix.net/8/d/a/c2879bb9e61b704f41c63002692cf.jpg]]
+Ins Standardverzeichniss für neue User lässt sich ein Default-Wert einstellen, der, außer bei der Erstellung weiterer neuer User, nicht von bedeutung ist.
+[i]Bis zur Final wird dieses Verzeichniss wohl noch entfernt werden und standardmäßig das Home-Verzeichniss des Erstellenden Users verwendet, um im Verzeichniss-Wirrwarr ein bisschen aufzuräumen[/i]
+
+Der vorletzte Schritt beinhaltet die von rEmote-Verwendeten Unix-Programme:
+[[http://uppix.net/8/a/4/84783ed273413f58b83663f523c30.jpg]]
+Einige Programme sind womöglich installiert, aber nicht eingetragen. Wir können diese nun automatisch suchen lassen und/oder ihren Pfad manuell eintragen. Hierzu klicken wir auf "ändere Verzeichnisse"
+
+[[http://uppix.net/2/7/f/41e6666aea6e8148f7f5450aa35de.jpg]]
+Direkt nach dem Öffnen des Dialogs sieht man, dass der Installer das Programm "zip" automatisch erkannt hat. Weitere Programme die nicht oder falsch erkannt wurden, kann man hier manuell nachbessern.
+
+Nach einem klick auf Speichern, wurden die neuen Programmpfade übernommen, und im Screenshot sieht man, dass das "Licht" neben "zip" grün geworden ist.
+[[http://uppix.net/3/b/0/fbe486a6f399a1320a08165fad28f.jpg]]
+
+Nach einem klick auf "Fortsetzen" gelangen wir nun zum Abschluss der Installation. Hier kann eigentlich nichts mehr schiefgehen und rEmote kann verwendet werden.
