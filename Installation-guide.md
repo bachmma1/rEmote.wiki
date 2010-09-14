@@ -176,7 +176,7 @@ sudo nano /etc/apache2/apache2.conf
 ```
 
 Und fügen folgendes hinzu (zum Beispiel am Ende):
-```bash
+```apache
 #own configuration
 SCGIMount /RPC2 127.0.0.1:5000
 ```
@@ -185,8 +185,7 @@ Wenn wir rTorrent und rEmote auf nur einem Server betreiben, wie es wohl die Mei
 ist es das Sinnvollste, wenn wir den Zugriff auf RPC2 auf unseren Server beschränken.
 Dazu können wir einfach folgende Zeilen an die Obige anhängen.
 
-```bash
-
+```apache
 <Directory "/RPC2">
 	Order Deny,Allow 
 	Deny from all 
@@ -197,4 +196,43 @@ Dazu können wir einfach folgende Zeilen an die Obige anhängen.
 Jetzt starten wir den Apache2  bzw. starten ihn neu falls er bereits läuft:
 ```bash
 sudo apache2ctl restart
+```
+# 3. MySQL
+
+
+wieder werden ein paar Pakete benötigt. in unserem Fall:
+* Den MySQL-Server
+* Einen MySQL-Client
+* Das MySQL-Modul für PHP
+
+bei Debian/Ubuntu wieder:
+```mysql
+sudo apt-get install mysql-server mysql-client php5-mysql
+```
+
+Im Folgenden gilt: "remote", "remotepassword0815" und "remoteDB" sind nur Vorschläge und müssen (bzw. sollten) nicht übernommen werden.
+
+Erstellt einen neuen User für rEmote mit entsprechendem Passwort
+```mysql
+CREATE USER 'remote'@'127.0.0.1' IDENTIFIED BY 'remotepassword0815';
+```
+und verseht ihn mit ein paar Rechten
+```mysql
+GRANT USAGE ON * . * TO 'remote'@'127.0.0.1' IDENTIFIED BY 'remotepassword0815' WITH MAX_QUERIES_PER_HOUR 0 MAX_CONNECTIONS_PER_HOUR 0 MAX_UPDATES_PER_HOUR 0 MAX_USER_CONNECTIONS 0;
+```
+erstellt die rEmote-Datenbank
+```mysql
+CREATE DATABASE IF NOT EXISTS `remoteDB`;
+```
+und weißt die Datenbank dem rEmote-User zu
+```mysql
+GRANT ALL PRIVILEGES ON `remoteDB` . * TO 'remote'@'127.0.0.1';
+```
+und ab dafür
+```mysql
+FLUSH PRIVILEGES;
+```
+jetzt beendet ihr MySQL
+```mysql
+quit
 ```
