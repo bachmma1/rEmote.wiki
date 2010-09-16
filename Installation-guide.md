@@ -167,7 +167,7 @@ Wir holen uns zunächst wieder ein paar Pakete und installieren diese, benötigt
 *SCGI-Mod für Apache
 *xmlrpc-Modul für PHP
 ```bash
-sudo apt-get install apache2 php5 libapache2-mod-php5 libapache2-mod-scgi , php5-xmlrpc
+sudo apt-get install apache2 php5 php5-cli libapache2-mod-php5 libapache2-mod-scgi , php5-xmlrpc
 ```
 
 Dann noch den mod scgi für Apache konfigurieren:
