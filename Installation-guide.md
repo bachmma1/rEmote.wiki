@@ -17,8 +17,8 @@ sudo apt-get install make
 
 Nun brauchen wir noch die Quellcode-Pakete von rTorrent, libtorrent und xmlrpc-c
 ```bash
-wget http://libtorrent.rakshasa.no/downloads/rtorrent-0.8.6.tar.gz
-wget http://libtorrent.rakshasa.no/downloads/libtorrent-0.12.6.tar.gz
+wget http://libtorrent.rakshasa.no/downloads/rtorrent-0.9.2.tar.gz
+wget http://libtorrent.rakshasa.no/downloads/libtorrent-0.13.2.tar.gz
 svn checkout https://xmlrpc-c.svn.sourceforge.net/svnroot/xmlrpc-c/release_number/01.23.00 xmlrpc-c
 ```
 
@@ -35,8 +35,8 @@ cd -
 
 dann libtorrent
 ```bash
-tar -xvf libtorrent-0.12.6.tar.gz
-cd libtorrent-0.12.6
+tar -xvf libtorrent-0.13.2.tar.gz
+cd libtorrent-0.13.2
 ./configure
 make
 sudo make install
@@ -47,28 +47,12 @@ cd -
 und als Letztes noch rTorrent
 
 ```bash
-tar -xvf rtorrent-0.8.6.tar.gz
-cd rtorrent-0.8.6
-```
-
-**[Optional] Bitfield-Patch einpflegen**
-bevor wir nun rtorrent kompilieren können wir noch den Patch des rtorrent-Users [i]wrtlprnft[/i] einpflegen.
-Dieser ermöglicht es, dass wir, wie auf dem Peerlist-Screenshot zu sehen, Bitfelder zu jedem unserer Peers anzeigen können.
-dazu laden wir den entsprechenden Patch aus dem Ticket-System von rTorrent herunter. Und bringen ihn in den Quellcode ein
-```bash
-wget http://libtorrent.rakshasa.no/raw-attachment/ticket/2053/rtorrent_p_get_bitfield.patch
-patch -p0 < rtorrent_p_get_bitfield.patch
-```
-
-
-
-Nur noch rtorrent kompilieren und wir sind fast fertig.
-```bash
+tar -xvf rtorrent-0.9.2.tar.gz
+cd rtorrent-0.9.2
 ./configure --with-xmlrpc-c
 make
 sudo make install
 ```
-
 
 zum Schluss noch ldconfig ausführen damit alle libraries von rTorrent gefunden werden
 ```bash
