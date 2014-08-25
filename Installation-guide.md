@@ -19,7 +19,7 @@ Nun brauchen wir noch die Quellcode-Pakete von rTorrent, libtorrent und xmlrpc-c
 ```bash
 wget http://libtorrent.rakshasa.no/downloads/rtorrent-0.9.2.tar.gz
 wget http://libtorrent.rakshasa.no/downloads/libtorrent-0.13.2.tar.gz
-svn checkout https://xmlrpc-c.svn.sourceforge.net/svnroot/xmlrpc-c/release_number/01.23.00 xmlrpc-c
+svn checkout http://svn.code.sf.net/p/xmlrpc-c/code/release_number/01.38.00 xmlrpc-c
 ```
 
 Weiter geht es damit, die Heruntergeladenen Pakete zu kompilieren.
