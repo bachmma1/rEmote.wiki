@@ -17,8 +17,8 @@ sudo apt-get install make
 
 Nun brauchen wir noch die Quellcode-Pakete von rTorrent, libtorrent und xmlrpc-c
 ```bash
-wget http://libtorrent.rakshasa.no/downloads/rtorrent-0.9.2.tar.gz
-wget http://libtorrent.rakshasa.no/downloads/libtorrent-0.13.2.tar.gz
+wget http://libtorrent.rakshasa.no/downloads/rtorrent-0.9.4.tar.gz
+wget http://libtorrent.rakshasa.no/downloads/libtorrent-0.13.4.tar.gz
 svn checkout http://svn.code.sf.net/p/xmlrpc-c/code/release_number/01.38.00 xmlrpc-c
 ```
 
