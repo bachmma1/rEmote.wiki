@@ -44,7 +44,7 @@ cd -
 ```
 
 
-und als Letztes noch rTorrent
+und als Letztes noch rTorrent (**WatchOut:** [RPC Migration 0.9](https://github.com/rakshasa/rtorrent/wiki/RPC-Migration-0.9) | [Comprehensive list of rTorrent 0.9 commands](https://github.com/rakshasa/rtorrent/wiki/rTorrent-0.9-Comprehensive-Command-list-(WIP))
 
 ```bash
 cd rtorrent
@@ -53,8 +53,6 @@ cd rtorrent
 make
 sudo make install
 ```
-[RPC Migration 0.9](https://github.com/rakshasa/rtorrent/wiki/RPC-Migration-0.9)
-[Comprehensive list of rTorrent 0.9 commands](https://github.com/rakshasa/rtorrent/wiki/rTorrent-0.9-Comprehensive-Command-list-(WIP))
 
 
 zum Schluss noch ldconfig ausführen damit alle libraries von rTorrent gefunden werden
@@ -67,8 +65,6 @@ Wir legen einen neuen Benutzer, z.B. "rtorrent", an der zur Gruppe „users“ g
 ```bash
 sudo adduser --home /home/rtorrent/ -shell /bin/bash --ingroup users rtorrent
 ```
-
-### 1.1.2. Gentoo
 
 ## 1.2. Konfiguration
 
