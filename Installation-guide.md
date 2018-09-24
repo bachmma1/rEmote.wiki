@@ -2,12 +2,12 @@
 
 ## 1.1. Installation
 
-### 1.1.1. Debian/ubuntu
+### 1.1.1. Debian 9
 
 
 für die Installtion von rTorrent werden zuerst einige Pakete aus dem Paketmanager Benötigt:
 ```bash
-sudo apt-get install build-essential g++ libsigc++-2.0-dev pkg-config comerr-dev libcurl3-openssl-dev libidn11-dev libkrb5-dev libssl-dev zlib1g-dev libncurses5 libncurses5-dev subversion
+sudo apt-get install build-essential g++ libsigc++-2.0-dev pkg-config comerr-dev libcurl3-openssl-dev libidn11-dev libkrb5-dev libssl-dev zlib1g-dev libncurses5 libncurses5-dev subversion automake git
 ```
 
 Bei einer Debian Minimal-Installation müsst ihr euch zusätzlich noch das Programm "make" besorgen
@@ -17,9 +17,9 @@ sudo apt-get install make
 
 Nun brauchen wir noch die Quellcode-Pakete von rTorrent, libtorrent und xmlrpc-c
 ```bash
-wget http://libtorrent.rakshasa.no/downloads/rtorrent-0.9.4.tar.gz
-wget http://libtorrent.rakshasa.no/downloads/libtorrent-0.13.4.tar.gz
-svn checkout http://svn.code.sf.net/p/xmlrpc-c/code/release_number/01.38.00 xmlrpc-c
+git https://github.com/rakshasa/rtorrent.git
+git https://github.com/rakshasa/libtorrent.git
+svn checkout http://svn.code.sf.net/p/xmlrpc-c/code/release_number/01.51.01/ xmlrpc-c_01.51.01
 ```
 
 Weiter geht es damit, die Heruntergeladenen Pakete zu kompilieren.
@@ -37,6 +37,7 @@ dann libtorrent
 ```bash
 tar -xvf libtorrent-0.13.2.tar.gz
 cd libtorrent-0.13.2
+./autogen.sh
 ./configure
 make
 sudo make install
@@ -49,6 +50,7 @@ und als Letztes noch rTorrent
 ```bash
 tar -xvf rtorrent-0.9.2.tar.gz
 cd rtorrent-0.9.2
+./autogen.sh
 ./configure --with-xmlrpc-c
 make
 sudo make install
@@ -189,9 +191,52 @@ wieder werden ein paar Pakete benötigt. in unserem Fall:
 * Einen MySQL-Client
 * Das MySQL-Modul für PHP
 
+[Manually add MySQL APT Repository](https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/index.html#repo-qg-apt-repo-manual-setup)
+zuerst müssen wir die PGP-keys des offiziellen Repository adden 
+```mysql
+sudo apt-key adv --keyserver pgp.mit.edu --recv-keys 5072E1F5
+```
+und das offizielle Repository von Oracle zur source.list hinzufügen
+Erzeuge eine Datei unter '/etc/apt/sources.list.d/mysql.list
+```mysql
+sudo touch /etc/apt/sources.list.d/mysql.list
+[nano/vi/...] /etc/apt/sources.list.d/mysql.list
+```
+und füge folgenden Eintrag ein
+Als Beispiel:
+```mysql
+deb http://repo.mysql.com/apt/debian/ stretch mysql-5.7
+deb-src http://repo.mysql.com/apt/debian/ stretch mysql-5.7
+```
+Folgend kann der Eintrag zusammengesetzt werden
+```mysql
+deb http://repo.mysql.com/apt/{debian|ubuntu}/ {jessie|wheezy|trusty|utopic|vivid} {mysql-5.6|mysql-5.7|workbench-6.3|utilities-1.6|connector-python-2.1}
+```
+
 bei Debian/Ubuntu wieder:
 ```mysql
 sudo apt-get install mysql-server mysql-client php5-mysql
+```
+
+MySQL-service stoppen
+```mysql
+service mysql stop
+```
+
+Und folgenden Eintrag in der Config ("my.cnf" / "mysql.cnf") machen
+```mysql
+sudo [nano|vi|etc] /etc/mysql/mysql.conf.d/mysqld.cnf
+
+sql-mode        = "NO_ENGINE_SUBSTITUTION"
+```
+
+Die Konfiguration testen
+```mysql
+mysql --help
+```
+Alles Gut? MySQL-service starten
+```mysql
+service mysql start
 ```
 
 Im Folgenden gilt: "remote", "remotepassword0815" und "remoteDB" sind nur Vorschläge und müssen (bzw. sollten) nicht übernommen werden.
