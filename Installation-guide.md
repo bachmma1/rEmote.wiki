@@ -26,7 +26,7 @@ Weiter geht es damit, die Heruntergeladenen Pakete zu kompilieren.
 
 Zuerst xmlrpc-c
 ```bash
-cd xmlrpc-c
+cd xmlrpc-c_01.51.01
 ./configure
 make
 sudo make install
@@ -35,8 +35,7 @@ cd -
 
 dann libtorrent
 ```bash
-tar -xvf libtorrent-0.13.2.tar.gz
-cd libtorrent-0.13.2
+cd libtorrent
 ./autogen.sh
 ./configure
 make
@@ -48,13 +47,15 @@ cd -
 und als Letztes noch rTorrent
 
 ```bash
-tar -xvf rtorrent-0.9.2.tar.gz
-cd rtorrent-0.9.2
+cd rtorrent
 ./autogen.sh
 ./configure --with-xmlrpc-c
 make
 sudo make install
 ```
+[RPC Migration 0.9](https://github.com/rakshasa/rtorrent/wiki/RPC-Migration-0.9)
+[Comprehensive list of rTorrent 0.9 commands](https://github.com/rakshasa/rtorrent/wiki/rTorrent-0.9-Comprehensive-Command-list-(WIP))
+
 
 zum Schluss noch ldconfig ausführen damit alle libraries von rTorrent gefunden werden
 ```bash
@@ -192,41 +193,42 @@ wieder werden ein paar Pakete benötigt. in unserem Fall:
 * Das MySQL-Modul für PHP
 
 [Manually add MySQL APT Repository](https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/index.html#repo-qg-apt-repo-manual-setup)
+
 zuerst müssen wir die PGP-keys des offiziellen Repository adden 
-```mysql
+```bash
 sudo apt-key adv --keyserver pgp.mit.edu --recv-keys 5072E1F5
 ```
 und das offizielle Repository von Oracle zur source.list hinzufügen
 Erzeuge eine Datei unter '/etc/apt/sources.list.d/mysql.list
-```mysql
+```bash
 sudo touch /etc/apt/sources.list.d/mysql.list
-[nano/vi/...] /etc/apt/sources.list.d/mysql.list
+[nano|vi|...] /etc/apt/sources.list.d/mysql.list
 ```
 und füge folgenden Eintrag ein
 Als Beispiel:
-```mysql
+```bash
 deb http://repo.mysql.com/apt/debian/ stretch mysql-5.7
 deb-src http://repo.mysql.com/apt/debian/ stretch mysql-5.7
 ```
 Folgend kann der Eintrag zusammengesetzt werden
-```mysql
+```bash
 deb http://repo.mysql.com/apt/{debian|ubuntu}/ {jessie|wheezy|trusty|utopic|vivid} {mysql-5.6|mysql-5.7|workbench-6.3|utilities-1.6|connector-python-2.1}
 ```
 
 bei Debian/Ubuntu wieder:
-```mysql
+```bash
 sudo apt-get install mysql-server mysql-client php5-mysql
 ```
 
 MySQL-service stoppen
-```mysql
+```bash
 service mysql stop
 ```
 
 Und folgenden Eintrag in der Config ("my.cnf" / "mysql.cnf") machen
-```mysql
+```bash
 sudo [nano|vi|etc] /etc/mysql/mysql.conf.d/mysqld.cnf
-
+# Default is STRICT_TRANS_TABLES, but this require " A value is missing when a new row to be inserted does not contain a value for a non-NULL column that has no explicit DEFAULT clause in its definition."
 sql-mode        = "NO_ENGINE_SUBSTITUTION"
 ```
 
