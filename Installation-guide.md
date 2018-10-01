@@ -1,5 +1,7 @@
 # 1. rTorrent
 
+https://rtorrent-docs.readthedocs.io/en/latest/cmd-ref.html#load-commands
+
 ## 1.1. Installation
 
 ### 1.1.1. Debian 9
