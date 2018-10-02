@@ -118,6 +118,7 @@ Jetzt wird der Befehl „rtorrent“ auf den Befehl „ dtach -a /tmp/rtorrent.d
 
 ### 1.3.3. screen
 
+aktuelle alternative: https://wiki.archlinux.org/index.php/RTorrent#With_screen
 
 ** *Vorerst nur für Firsts Gentoo-Runscript* **
 Eigentlich ganz einfach:
